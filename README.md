@@ -1,6 +1,6 @@
 # Sourcing Mario
 
-Web personal de Mario Medel: servicios de importación desde China para pymes y emprendedores, y el reto de los 80 días.
+Web personal de Mario Medel: servicios de importación desde China para pymes y emprendedores, y la cuenta atrás de 80 días hasta su viaje a China.
 Hecha con [Astro](https://astro.build). Es una web estática: se publica en Vercel sin configuración.
 
 ## Arrancarla en tu ordenador
@@ -91,7 +91,7 @@ Las fotos están en `src/assets/fotos/`. Astro las optimiza solas al compilar (t
 | `mario.jpg` | Contacto | Tuya |
 | `yiwu.jpg` | Servicios, junto a la hoja de costes | Wikimedia Commons, iamdanw, CC BY 2.0 |
 | `puerto.jpg` | De la idea a tu almacén | Wikimedia Commons, H. Zell, CC BY-SA 3.0 (Bremerhaven) |
-| `shanghai.jpg` | El reto, viaje de marzo | Wikimedia Commons, DvTor8303, CC0 |
+| `shanghai.jpg` | Rumbo a China, viaje de marzo | Wikimedia Commons, DvTor8303, CC0 |
 
 - Para cambiar una foto, sustituye el archivo por otro con el mismo nombre.
 - Si borras `yiwu.jpg`, `puerto.jpg` o `shanghai.jpg`, su hueco desaparece sin romper nada.

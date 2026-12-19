@@ -8,7 +8,7 @@ const needs = [
 ---
 
 <section class="scope" aria-labelledby="scope-title">
-  <div class="frame grid">
+  <div class="frame">
     <h2 id="scope-title" class="sr-only">Antes de empezar</h2>
 
     <div class="need">
@@ -24,17 +24,6 @@ const needs = [
         }
       </dl>
     </div>
-
-    <div class="not">
-      <h3 class="h-l">Cuándo no soy tu opción</h3>
-      <p class="lead">
-        Si importas alimentación, cosmética o material sanitario, necesitas además un especialista en normativa.
-      </p>
-      <p class="muted">
-        Son productos con registros, etiquetado y certificados propios. Puedo ayudarte con el proveedor, pero te lo diré
-        desde el principio en lugar de hacerte perder tiempo.
-      </p>
-    </div>
   </div>
 </section>
 
@@ -42,24 +31,26 @@ const needs = [
   .scope {
     padding-block: clamp(2rem, 5vw, 5rem) clamp(5rem, 11vw, 11rem);
   }
-  .grid {
+  .need {
     display: grid;
-    gap: clamp(3.5rem, 7vw, 6rem);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 3vw, 2.5rem);
   }
   @media (min-width: 56rem) {
-    .grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    .need {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
       gap: clamp(3rem, 7vw, 9rem);
+      align-items: start;
     }
   }
   h3 {
-    max-width: 14ch;
+    max-width: 16ch;
+    hyphens: manual;
   }
   dl {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
-    gap: 0;
-    margin: clamp(1.75rem, 3vw, 2.5rem) 0 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, 40%)), 1fr));
+    margin: 0;
     border-top: 1.5px solid var(--ink);
   }
   dl > div {
@@ -79,24 +70,5 @@ const needs = [
     margin: 0.2rem 0 0;
     color: var(--ink-2);
     font-size: 0.9688rem;
-  }
-  .not {
-    display: grid;
-    align-content: start;
-    gap: 1rem;
-  }
-  .not h3 {
-    color: var(--red);
-  }
-  .lead {
-    margin-top: clamp(0.75rem, 1.5vw, 1.5rem);
-    padding-top: 1.1rem;
-    border-top: 1.5px solid var(--red);
-    font-size: clamp(1.2rem, 1.6vw, 1.45rem);
-    line-height: 1.35;
-    max-width: 30ch;
-  }
-  .muted {
-    max-width: 44ch;
   }
 </style>

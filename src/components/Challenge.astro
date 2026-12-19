@@ -19,7 +19,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <section class="reto" id="reto" aria-labelledby="reto-title">
   <div class="frame">
-    <h2 id="reto-title" class="title">Primer cliente en 80 días. O no.</h2>
+    <h2 id="reto-title" class="title">80 días para irme a China.</h2>
 
     <div class="clock" data-clock role="timer" aria-label="Tiempo que falta para el vuelo a China">
       <div><span class="v num" data-u="d">{init.d}</span><span class="u">días</span></div>
@@ -32,17 +32,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <div class="grid">
       <div class="story">
         <p class="first">
-          Tengo 22 años y estoy en el último año de Emprendimiento y Gestión de Empresas en la UCJC, en Madrid. He
-          cofundado dos empresas y gané el premio de la incubadora de mi universidad. Lo mío es vender y cerrar acuerdos.
+          Cada casilla es un día menos para volar. Lo que hago en cada uno, lo cuento en vídeo.
         </p>
         <p>
-          Ahora quiero hacerlo con importaciones, y me he puesto una fecha: conseguir mi primer cliente antes de volar a
-          China. No soy un gurú, soy un importador que graba su proceso. Si sale, lo verás. Si no sale, también.
+          No soy un gurú, soy un importador que graba su proceso: lo que salga bien y lo que no, lo verás.
         </p>
       </div>
 
       <figure class="cal-wrap">
-        <div class="cal" role="img" aria-label={`Calendario del reto: ${totalDays} días, del 13 de diciembre al vuelo del 3 de marzo.`}>
+        <div class="cal" role="img" aria-label={`Cuenta atrás: ${totalDays} días, del 13 de diciembre al vuelo del 3 de marzo.`}>
           {days.map((n) => <span class={`sq ${dayState(n, today)}`} data-day={n} title={`Día ${n} · ${shortDate(dateOfDay(n))}`}><b>{n}</b></span>)}
         </div>
         <figcaption class="cal-legend">

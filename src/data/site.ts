@@ -20,7 +20,7 @@ export const site = {
 
   contact: {
     // PLACEHOLDER: número con prefijo de país, sin "+", espacios ni guiones. Ej.: 34612345678
-    whatsapp: '34XXXXXXXXX',
+    whatsapp: '34611464499',
     // Mensaje que aparece ya escrito al abrir WhatsApp.
     whatsappMessage: 'Hola Mario, vengo de tu web. Quiero importar ',
     // PLACEHOLDER: tu email de contacto.

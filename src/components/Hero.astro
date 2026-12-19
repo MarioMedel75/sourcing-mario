@@ -15,7 +15,7 @@ const bars = Array.from({ length: totalDays }, (_, i) => i + 1);
 const links = [
   { href: '#servicios', label: 'Servicios' },
   { href: '#como-funciona', label: 'Cómo funciona' },
-  { href: '#reto', label: 'El reto' },
+  { href: '#reto', label: 'Rumbo a China' },
   { href: '#videos', label: 'Vídeos' },
   ...(showBlog ? [{ href: '/blog', label: 'Blog' }] : []),
 ];
@@ -38,7 +38,7 @@ const links = [
   <div class="work">
     <article class="pass sheet" aria-labelledby="pass-title">
       <div class="pass-main">
-        <p class="pass-top" id="pass-title">Reto de 80 días · vuelo el 3 de marzo de 2027</p>
+        <p class="pass-top" id="pass-title">Cuenta atrás · vuelo a China el 3 de marzo de 2027</p>
         <div class="pass-route" aria-label="De Madrid a Shanghái">
           <span class="city">Madrid</span>
           <span class="line" aria-hidden="true"><i></i></span>
@@ -47,7 +47,7 @@ const links = [
         <div
           class="bars"
           role="img"
-          aria-label={`Reto de ${totalDays} días. Hoy es el día ${today}.`}
+          aria-label={`Cuenta atrás de ${totalDays} días. Hoy es el día ${today}.`}
           data-bars-label
         >
           {bars.map((n) => <span class={`bar ${dayState(n, today)}`} data-day={n} title={`Día ${n} · ${shortDate(dateOfDay(n))}`} />)}
@@ -59,14 +59,14 @@ const links = [
         <span class="sm"><span data-days-word>{left === 1 ? 'día' : 'días'}</span> para volar</span>
       </div>
       <span class="stamp pass-stamp" aria-hidden="true" data-today-label>
-        {today >= 1 && today <= totalDays ? `Día ${today}` : 'Reto'}
+        {today >= 1 && today <= totalDays ? `Día ${today}` : 'China'}
       </span>
     </article>
   </div>
 
   <div class="action">
     <a class="ts-button" href="#contacto"><span>Hablemos de tu importación</span></a>
-    <a class="arrow-link" href="#reto">Sigue el reto<Icon name="down" /></a>
+    <a class="arrow-link" href="#reto">Sigue la cuenta atrás<Icon name="down" /></a>
   </div>
 </header>
 
@@ -349,16 +349,16 @@ const links = [
   document.querySelectorAll<HTMLElement>('[data-days-left]').forEach((el) => (el.textContent = String(left)));
   document.querySelectorAll<HTMLElement>('[data-days-word]').forEach((el) => (el.textContent = left === 1 ? 'día' : 'días'));
   document.querySelectorAll<HTMLElement>('[data-today-label]').forEach((el) => {
-    el.textContent = today >= 1 && today <= totalDays ? `Día ${today}` : today > totalDays ? 'En China' : 'Reto';
+    el.textContent = today >= 1 && today <= totalDays ? `Día ${today}` : today > totalDays ? 'En China' : 'China';
   });
   document.querySelectorAll<HTMLElement>('[data-bars-label]').forEach((el) => {
     el.setAttribute(
       'aria-label',
       today < 1
-        ? `Reto de ${totalDays} días. Aún no ha empezado.`
+        ? `Cuenta atrás de ${totalDays} días. Aún no ha empezado.`
         : today > totalDays
-          ? `Reto de ${totalDays} días. Terminado.`
-          : `Reto de ${totalDays} días. Hoy es el día ${today}.`,
+          ? `Cuenta atrás de ${totalDays} días. Ya estoy en China.`
+          : `Cuenta atrás de ${totalDays} días. Hoy es el día ${today}.`,
     );
   });
   document.querySelectorAll<HTMLElement>('[data-day]').forEach((el) => {
