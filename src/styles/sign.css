@@ -1,0 +1,43 @@
+.ts-sign {
+  container: ts-sign / inline-size;
+  display: block;
+  position: relative;
+  inline-size: 100%;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.ts-sign > svg {
+  display: none;
+  width: 100%;
+  height: auto;
+  max-height: var(--ts-sign-height, 32rem);
+}
+@media (forced-colors: none) {
+  @container ts-sign (min-width: 7rem) { .ts-sign[data-ts-min="7"] > * { --ts-sign-use: block; --ts-sign-hide: 1px; --ts-sign-position: absolute; --ts-sign-clip: inset(50%) } }
+  @container ts-sign (min-width: 10rem) { .ts-sign[data-ts-min="10"] > * { --ts-sign-use: block; --ts-sign-hide: 1px; --ts-sign-position: absolute; --ts-sign-clip: inset(50%) } }
+  @container ts-sign (min-width: 14rem) { .ts-sign[data-ts-min="14"] > * { --ts-sign-use: block; --ts-sign-hide: 1px; --ts-sign-position: absolute; --ts-sign-clip: inset(50%) } }
+  @container ts-sign (min-width: 19rem) { .ts-sign[data-ts-min="19"] > * { --ts-sign-use: block; --ts-sign-hide: 1px; --ts-sign-position: absolute; --ts-sign-clip: inset(50%) } }
+  @container ts-sign (min-width: 26rem) { .ts-sign[data-ts-min="26"] > * { --ts-sign-use: block; --ts-sign-hide: 1px; --ts-sign-position: absolute; --ts-sign-clip: inset(50%) } }
+  @container ts-sign (min-width: 34rem) { .ts-sign[data-ts-min="34"] > * { --ts-sign-use: block; --ts-sign-hide: 1px; --ts-sign-position: absolute; --ts-sign-clip: inset(50%) } }
+  @container ts-sign (min-width: 48rem) { .ts-sign[data-ts-min="48"] > * { --ts-sign-use: block; --ts-sign-hide: 1px; --ts-sign-position: absolute; --ts-sign-clip: inset(50%) } }
+  .ts-sign > .ts-sign-name {
+    display: block;
+    padding: 0;
+    position: var(--ts-sign-position, static);
+    clip-path: var(--ts-sign-clip, none);
+    width: var(--ts-sign-hide, auto);
+    height: var(--ts-sign-hide, auto);
+    text-wrap: balance;
+    line-height: 1.1;
+    font-size: clamp(min(1rem, 1em), 18cqi, 1em);
+    overflow: clip;
+  }
+  .ts-sign > .ts-sign-wide { display: var(--ts-sign-use, none) }
+  @container ts-sign (max-width: 32rem) {
+    .ts-sign > .ts-sign-wide:not(:only-of-type) { display: none }
+    .ts-sign > .ts-sign-narrow { display: var(--ts-sign-use, none) }
+  }
+}
+@media print {
+  .ts-sign { color: black }
+}

@@ -1,0 +1,164 @@
+---
+import Photo from './Photo.astro';
+const steps = [
+  {
+    title: 'Me cuentas qué quieres importar',
+    text: 'Por WhatsApp, email o el formulario: producto, cantidad aproximada, presupuesto y plazo.',
+  },
+  {
+    title: 'Busco proveedores y te paso números',
+    text: 'Contacto fábricas, descarto las que no encajan y te enseño las opciones con el coste real por unidad en España.',
+  },
+  {
+    title: 'Pedido y control de calidad',
+    text: 'Con las muestras aprobadas, negociamos y cierras el pedido. Antes de que salga de China, se revisa la mercancía.',
+  },
+  {
+    title: 'Transporte, aduana y entrega',
+    text: 'El transitario mueve la carga y hace el despacho de aduana. Yo sigo el envío hasta que llega a tu almacén.',
+  },
+];
+---
+
+<section class="steps-section" id="como-funciona" aria-labelledby="pasos-title">
+  <div class="frame top">
+    <h2 id="pasos-title" class="h-l">De la idea a tu almacén</h2>
+    <p class="muted intro">Cuatro paradas. Sabes en cuál estamos en cada momento.</p>
+  </div>
+
+  <ol class="route frame">
+    {
+      steps.map((s, i) => (
+        <li>
+          <span class="stop" aria-hidden="true" />
+          <p class="n">Paso {i + 1}</p>
+          <h3>{s.title}</h3>
+          <p class="t">{s.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="frame cta">
+    <a class="ts-button ts-button--ink" href="#contacto"><span>Empezar por el paso 1</span></a>
+  </div>
+
+  <div class="frame">
+    <Photo
+      name="puerto"
+      class="port"
+      sizes="(min-width: 100rem) 88rem, 92vw"
+      caption="Entre la fábrica y tu almacén hay un puerto, un barco y una aduana. Esa parte también la coordino."
+    />
+  </div>
+</section>
+
+<style>
+  .steps-section :global(.port) {
+    margin-top: clamp(3.5rem, 8vw, 7rem);
+  }
+  .steps-section :global(.port img) {
+    aspect-ratio: 4 / 3;
+  }
+  @media (min-width: 48rem) {
+    .steps-section :global(.port img) {
+      aspect-ratio: 21 / 9;
+    }
+  }
+  .steps-section {
+    padding-block: clamp(4.5rem, 10vw, 9rem);
+    background: var(--paper-2);
+  }
+  .top {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 56rem) {
+    .top {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: end;
+    }
+    .intro {
+      justify-self: end;
+      text-align: right;
+    }
+  }
+  .top h2 {
+    max-width: 12ch;
+  }
+
+  .route {
+    --dot: 1rem;
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    margin: clamp(3rem, 6vw, 5rem) auto clamp(3rem, 5vw, 4rem);
+    list-style: none;
+  }
+  /* Línea vertical en móvil */
+  .route::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--side) + var(--dot) / 2 - 1px);
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: var(--ink);
+  }
+  .route li {
+    position: relative;
+    padding-left: calc(var(--dot) + 1.4rem);
+  }
+  .stop {
+    position: absolute;
+    left: 0;
+    top: 0.15rem;
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    background: var(--paper-2);
+    border: 2px solid var(--ink);
+  }
+  .route li:first-child .stop {
+    background: var(--red);
+    border-color: var(--red);
+    box-shadow: 0 0 0 5px rgba(194, 42, 29, 0.16);
+  }
+  .n {
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+  .route h3 {
+    margin-top: 0.4rem;
+    font-size: clamp(1.7rem, 2.4vw, 2.4rem);
+    line-height: 1.02;
+  }
+  .t {
+    margin-top: 0.75rem;
+    color: var(--ink-2);
+    max-width: 32ch;
+  }
+
+  /* Línea horizontal de borde a borde en escritorio */
+  @media (min-width: 60rem) {
+    .route {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3vw, 3rem);
+    }
+    .route::before {
+      left: 0;
+      right: 0;
+      top: calc(var(--dot) / 2 - 1px);
+      bottom: auto;
+      width: auto;
+      height: 2px;
+    }
+    .route li {
+      padding-left: 0;
+      padding-top: calc(var(--dot) + 1.6rem);
+    }
+    .stop {
+      top: 0;
+    }
+  }
+</style>

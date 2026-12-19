@@ -1,0 +1,291 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+
+const yt = site.videos.youtube.filter(Boolean);
+const tt = site.videos.tiktok.filter(Boolean);
+---
+
+<section class="videos" id="videos" aria-labelledby="videos-title">
+  <div class="frame">
+    <div class="head">
+      <h2 id="videos-title" class="h-xl">El proceso, en vídeo</h2>
+      <p class="muted">Lo que hago para encontrar a mi primer cliente, contado mientras pasa.</p>
+    </div>
+
+    <div class="stage">
+      <!-- TikTok: formato vertical -->
+      <div class="slot phone-slot">
+        {
+          tt.length > 0 ? (
+            <div class="phone">
+              {tt.slice(0, 1).map((id) => (
+                <button
+                  type="button"
+                  class="screen facade"
+                  data-embed={`https://www.tiktok.com/player/v1/${id}?autoplay=1&rel=0`}
+                  data-title="Vídeo de TikTok de Sourcing Mario"
+                  aria-label="Reproducir vídeo de TikTok"
+                >
+                  <span class="play">
+                    <Icon name="play" />
+                  </span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <a class="phone" href={site.social.tiktok} target="_blank" rel="noopener" aria-label="Ver el reto en TikTok">
+              <span class="screen">
+                <span class="screen-top">
+                  <Icon name="tiktok" />
+                  {site.social.tiktokHandle}
+                </span>
+                <span class="screen-big">El reto, en vídeos cortos.</span>
+                <span class="play">
+                  <Icon name="play" />
+                </span>
+              </span>
+            </a>
+          )
+        }
+        <p class="cap">
+          <strong>TikTok</strong>
+          <a class="arrow-link" href={site.social.tiktok} target="_blank" rel="noopener">{site.social.tiktokHandle}<Icon name="arrow" /></a>
+        </p>
+      </div>
+
+      <!-- YouTube: formato horizontal -->
+      <div class="slot wide-slot">
+        {
+          yt.length > 0 ? (
+            <div class="wide">
+              {yt.slice(0, 1).map((id) => (
+                <button
+                  type="button"
+                  class="screen facade"
+                  data-embed={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+                  data-title="Vídeo de YouTube de Sourcing Mario"
+                  aria-label="Reproducir vídeo de YouTube"
+                >
+                  <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
+                  <span class="play">
+                    <Icon name="play" />
+                  </span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <a class="wide" href={site.social.youtube} target="_blank" rel="noopener" aria-label="Ver el proceso en YouTube">
+              <span class="screen">
+                <span class="screen-top">
+                  <Icon name="youtube" />
+                  {site.social.youtubeHandle}
+                </span>
+                <span class="screen-big">El proceso, con más calma.</span>
+                <span class="play">
+                  <Icon name="play" />
+                </span>
+              </span>
+            </a>
+          )
+        }
+        <p class="cap">
+          <strong>YouTube</strong>
+          <a class="arrow-link" href={site.social.youtube} target="_blank" rel="noopener">{site.social.youtubeHandle}<Icon name="arrow" /></a>
+        </p>
+      </div>
+    </div>
+    {
+      yt.length + tt.length > 0 && (
+        <p class="consent">Los vídeos se cargan desde YouTube y TikTok solo cuando pulsas reproducir.</p>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .videos {
+    padding-block: clamp(4.5rem, 10vw, 9rem);
+    border-top: 1px solid var(--rule);
+  }
+  .head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .head h2 {
+    max-width: 12ch;
+  }
+  .head p {
+    max-width: 30ch;
+  }
+  @media (min-width: 60rem) {
+    .head {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+    }
+    .head p {
+      text-align: right;
+    }
+  }
+
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    margin-top: clamp(3rem, 7vw, 6rem);
+  }
+  @media (min-width: 56rem) {
+    .stage {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+      gap: clamp(2rem, 5vw, 6rem);
+      align-items: start;
+    }
+    .wide-slot {
+      margin-top: clamp(6rem, 14vw, 14rem);
+    }
+  }
+
+  .phone,
+  .wide {
+    display: block;
+    position: relative;
+    background: var(--night);
+    color: var(--night-ink);
+    text-decoration: none;
+    box-shadow: var(--shadow-paper);
+    transition: transform 160ms var(--ease-out);
+  }
+  a.phone:active,
+  a.wide:active {
+    transform: scale(0.985);
+  }
+  .phone {
+    aspect-ratio: 9 / 16;
+    max-width: 21rem;
+    padding: 0.6rem;
+    border-radius: 2rem;
+  }
+  .phone .screen {
+    border-radius: 1.5rem;
+  }
+  .wide {
+    aspect-ratio: 16 / 9;
+    padding: 0.6rem;
+    border-radius: 0.75rem;
+  }
+  .wide .screen {
+    border-radius: 0.35rem;
+  }
+  .screen {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    height: 100%;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    overflow: hidden;
+    border: 0;
+    background: var(--night-2);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .screen img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .screen-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    overflow-wrap: anywhere;
+  }
+  .screen-top :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  .screen-big {
+    align-self: end;
+    font-family: var(--display);
+    font-weight: 490;
+    font-stretch: 75%;
+    font-size: clamp(2rem, 3.6vw, 3.75rem);
+    line-height: 1;
+    max-width: 14ch;
+    overflow-wrap: break-word;
+  }
+  .phone .screen-big {
+    font-size: clamp(2rem, 3vw, 2.75rem);
+  }
+  .play {
+    position: absolute;
+    right: clamp(1rem, 2vw, 1.5rem);
+    bottom: clamp(1rem, 2vw, 1.5rem);
+    display: grid;
+    place-items: center;
+    width: 3.75rem;
+    height: 3.75rem;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+    transition: transform 200ms var(--ease-out);
+  }
+  .facade .play {
+    inset: 50% auto auto 50%;
+    width: 4.5rem;
+    height: 4.5rem;
+    transform: translate(-50%, -50%);
+  }
+  .play :global(svg) {
+    width: 1.6rem;
+    height: 1.6rem;
+    margin-left: 3px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover .play {
+      transform: scale(1.06);
+    }
+  }
+  .cap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    margin-top: 1rem;
+  }
+  .phone :global(iframe),
+  .wide :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: inherit;
+  }
+  .consent {
+    margin-top: 2rem;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.facade[data-embed]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = btn.dataset.embed!;
+      iframe.title = btn.dataset.title ?? 'Vídeo';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      btn.replaceWith(iframe);
+      iframe.focus();
+    });
+  });
+</script>

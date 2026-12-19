@@ -1,0 +1,68 @@
+---
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<Base title={`${title} · ${site.name}`} description={description} noindex>
+  <Header />
+  <main class="frame legal">
+    <h1>{title}</h1>
+    <p class="updated">Última actualización: {site.legal.updated}</p>
+    <div class="prose">
+      <slot />
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .legal {
+    padding-block: clamp(2rem, 6vw, 4rem) clamp(4rem, 10vw, 7rem);
+  }
+  h1 {
+    font-size: clamp(2.75rem, 9vw, 5.5rem);
+  }
+  .updated {
+    margin-top: 1rem;
+    color: var(--ink-2);
+  }
+  .prose {
+    max-width: 44rem;
+    margin-top: 2.5rem;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  .prose :global(h2) {
+    margin: 2.5rem 0 0.75rem;
+    font-size: clamp(1.6rem, 4vw, 2rem);
+  }
+  .prose :global(p + p),
+  .prose :global(p + ul),
+  .prose :global(ul + p) {
+    margin-top: 0.9rem;
+  }
+  .prose :global(ul) {
+    padding-left: 1.2rem;
+  }
+  .prose :global(li + li) {
+    margin-top: 0.4rem;
+  }
+  .prose :global(.ph) {
+    background: #f5d9d5;
+    color: var(--red);
+    font-weight: 600;
+    padding: 0 0.25em;
+    border-radius: 2px;
+  }
+  .prose :global(a) {
+    overflow-wrap: anywhere;
+  }
+</style>

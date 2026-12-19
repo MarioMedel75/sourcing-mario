@@ -1,0 +1,369 @@
+---
+import { site } from '../data/site';
+import Wordmark from './Wordmark.astro';
+import Icon from './Icon.astro';
+import { challengeDay, daysToFlight, dayState, totalDays, dateOfDay, shortDate } from '../scripts/challenge';
+
+interface Props {
+  showBlog?: boolean;
+}
+const { showBlog = false } = Astro.props;
+
+const today = challengeDay();
+const left = daysToFlight();
+const bars = Array.from({ length: totalDays }, (_, i) => i + 1);
+const links = [
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#como-funciona', label: 'Cómo funciona' },
+  { href: '#reto', label: 'El reto' },
+  { href: '#videos', label: 'Vídeos' },
+  ...(showBlog ? [{ href: '/blog', label: 'Blog' }] : []),
+];
+---
+
+<header class="opening" id="inicio" data-hero>
+  <a class="brand" href="/" rel="home" aria-label="Sourcing Mario, inicio"><Wordmark /></a>
+  <nav class="menu" aria-label="Principal">
+    {links.map((l) => <a class="extra" href={l.href}>{l.label}</a>)}
+    <a class="keep" href="#contacto">Contacto</a>
+  </nav>
+
+  <h1 class="title">Te ayudo a importar de China sin jugártela con el proveedor.</h1>
+
+  <p class="context">
+    Soy Mario Medel. Busco y verifico fábricas, te digo lo que te va a costar de verdad y llevo tu pedido hasta España. Y
+    grabo todo el proceso.
+  </p>
+
+  <div class="work">
+    <article class="pass sheet" aria-labelledby="pass-title">
+      <div class="pass-main">
+        <p class="pass-top" id="pass-title">Reto de 80 días · vuelo el 3 de marzo de 2027</p>
+        <div class="pass-route" aria-label="De Madrid a Shanghái">
+          <span class="city">Madrid</span>
+          <span class="line" aria-hidden="true"><i></i></span>
+          <span class="city">Shanghái</span>
+        </div>
+        <div
+          class="bars"
+          role="img"
+          aria-label={`Reto de ${totalDays} días. Hoy es el día ${today}.`}
+          data-bars-label
+        >
+          {bars.map((n) => <span class={`bar ${dayState(n, today)}`} data-day={n} title={`Día ${n} · ${shortDate(dateOfDay(n))}`} />)}
+        </div>
+        <p class="pass-cities">{site.challenge.route.join(' → ')}</p>
+      </div>
+      <div class="pass-stub">
+        <span class="big num" data-days-left>{left}</span>
+        <span class="sm"><span data-days-word>{left === 1 ? 'día' : 'días'}</span> para volar</span>
+      </div>
+      <span class="stamp pass-stamp" aria-hidden="true" data-today-label>
+        {today >= 1 && today <= totalDays ? `Día ${today}` : 'Reto'}
+      </span>
+    </article>
+  </div>
+
+  <div class="action">
+    <a class="ts-button" href="#contacto"><span>Hablemos de tu importación</span></a>
+    <a class="arrow-link" href="#reto">Sigue el reto<Icon name="down" /></a>
+  </div>
+</header>
+
+<style>
+  /* Composición "sentence": la frase manda; texto, ejemplo y acción debajo. */
+  .opening {
+    display: grid;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding: clamp(1.1rem, 2.4vw, 2.5rem) var(--side) clamp(3.5rem, 7vw, 7rem);
+    gap: clamp(1rem, 1.8vw, 2rem) clamp(1.5rem, 3vw, 4rem);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 2fr);
+    grid-template-areas:
+      'brand . menu'
+      'title title title'
+      'context work action';
+    align-items: start;
+    min-block-size: min(100svh, 70rem);
+  }
+  .opening > * {
+    min-inline-size: 0;
+  }
+
+  .brand {
+    grid-area: brand;
+    width: min(clamp(11rem, 16vw, 16rem), 100%);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .menu {
+    grid-area: menu;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.15rem;
+    justify-self: end;
+    font-weight: 470;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  .menu a {
+    text-decoration: none;
+    padding: 0.1rem 0;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1.5px;
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
+    transition: background-size 220ms var(--ease-out);
+  }
+  .menu .keep {
+    color: var(--red);
+    font-weight: 590;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .menu a:hover {
+      background-size: 100% 1.5px;
+      background-position: 0 100%;
+    }
+  }
+
+  .title {
+    grid-area: title;
+    margin-top: clamp(2.5rem, 7vw, 7rem);
+    font-size: clamp(2.6rem, 8.6vw, 12rem);
+    line-height: 1.04;
+  }
+
+  .context {
+    grid-area: context;
+    font-size: clamp(1.125rem, 1.35vw, 1.4rem);
+    line-height: 1.4;
+    max-inline-size: 30ch;
+    margin-top: 0.4rem;
+  }
+
+  .action {
+    grid-area: action;
+    display: grid;
+    justify-items: end;
+    gap: 1.25rem;
+    margin-top: 0.4rem;
+  }
+
+  .work {
+    grid-area: work;
+    margin-top: 0.4rem;
+  }
+
+  /* ---- Tarjeta de embarque ---- */
+  .pass {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    transform: rotate(-1.2deg);
+  }
+  .pass-main {
+    padding: clamp(1rem, 2vw, 1.6rem);
+    display: grid;
+    gap: clamp(0.75rem, 1.4vw, 1.1rem);
+  }
+  .pass-top {
+    font-size: 0.875rem;
+    font-weight: 560;
+  }
+  .pass-main {
+    min-width: 0;
+  }
+  .pass-route {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.9rem;
+  }
+  .city {
+    font-family: var(--display);
+    font-weight: 600;
+    font-stretch: 75%;
+    font-size: clamp(1.5rem, 3.3vw, 3.25rem);
+    line-height: 1;
+  }
+  .line {
+    position: relative;
+    flex: 1 1 2rem;
+    height: 2px;
+    background-image: linear-gradient(90deg, var(--ink) 50%, transparent 50%);
+    background-size: 8px 2px;
+  }
+  .line i {
+    position: absolute;
+    right: -2px;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    border-top: 2px solid var(--ink);
+    border-right: 2px solid var(--ink);
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .bars {
+    display: grid;
+    grid-template-columns: repeat(40, minmax(0, 1fr));
+    gap: 3px 2px;
+  }
+  .bar {
+    height: clamp(1.1rem, 1.6vw, 1.5rem);
+    background: var(--future);
+  }
+  .bar.past {
+    background: var(--ink);
+  }
+  .bar.today {
+    background: var(--red);
+  }
+  .pass-cities {
+    font-size: 0.9375rem;
+    font-weight: 560;
+    word-spacing: 0.08em;
+  }
+  .pass-stub {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: 1rem clamp(1rem, 2vw, 1.75rem);
+    border-left: 2px dashed rgba(22, 23, 26, 0.22);
+    text-align: center;
+  }
+  .sm {
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+  .big {
+    font-family: var(--display);
+    font-weight: 490;
+    font-stretch: 75%;
+    font-size: clamp(3.75rem, 7vw, 7rem);
+    line-height: 0.9;
+  }
+  .pass-stamp {
+    position: absolute;
+    right: clamp(4.5rem, 9vw, 8rem);
+    bottom: -0.9rem;
+    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+    background: var(--sheet);
+  }
+  /* Tablet: texto y acción a un lado, tarjeta debajo a lo ancho */
+  @media (max-width: 70rem) {
+    .opening {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        'brand menu'
+        'title title'
+        'context action'
+        'work work';
+      min-block-size: auto;
+    }
+    .work {
+      margin-top: 2.5rem;
+      max-width: 40rem;
+    }
+  }
+
+  /* Móvil: una columna; menú reducido a Contacto */
+  @media (max-width: 47.99rem) {
+    .opening {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        'brand menu'
+        'title title'
+        'context context'
+        'action action'
+        'work work';
+      row-gap: 1.25rem;
+    }
+    .brand {
+      width: min(11rem, 100%);
+      align-self: center;
+    }
+    .menu {
+      flex-direction: row;
+      align-self: center;
+    }
+    .menu .extra {
+      display: none;
+    }
+    .menu .keep {
+      padding: 0.55rem 0;
+    }
+    .title {
+      margin-top: 1.75rem;
+      font-size: clamp(2.5rem, 12.4vw, 4.5rem);
+      font-stretch: 66%;
+      line-height: 1.02;
+    }
+    .action {
+      justify-items: stretch;
+      gap: 1rem;
+    }
+    .action .arrow-link {
+      justify-self: start;
+    }
+    .work {
+      margin-top: 1.75rem;
+    }
+    .pass {
+      transform: rotate(-0.8deg);
+    }
+    .pass-stub {
+      padding-inline: 0.85rem;
+    }
+    .pass-stamp {
+      right: 5rem;
+    }
+  }
+  /* Pantallas muy estrechas: el talón pasa debajo */
+  @media (max-width: 22.49rem) {
+    .pass {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pass-stub {
+      grid-auto-flow: column;
+      justify-content: start;
+      align-items: baseline;
+      gap: 0.5rem;
+      border-left: 0;
+      border-top: 2px dashed rgba(22, 23, 26, 0.22);
+      padding: 0.75rem 1rem 1rem;
+    }
+    .big {
+      font-size: 3rem;
+    }
+    .pass-stamp {
+      right: 1rem;
+    }
+  }
+</style>
+
+<script>
+  import { challengeDay, daysToFlight, dayState, totalDays } from '../scripts/challenge';
+
+  const today = challengeDay();
+  const left = daysToFlight();
+  document.querySelectorAll<HTMLElement>('[data-days-left]').forEach((el) => (el.textContent = String(left)));
+  document.querySelectorAll<HTMLElement>('[data-days-word]').forEach((el) => (el.textContent = left === 1 ? 'día' : 'días'));
+  document.querySelectorAll<HTMLElement>('[data-today-label]').forEach((el) => {
+    el.textContent = today >= 1 && today <= totalDays ? `Día ${today}` : today > totalDays ? 'En China' : 'Reto';
+  });
+  document.querySelectorAll<HTMLElement>('[data-bars-label]').forEach((el) => {
+    el.setAttribute(
+      'aria-label',
+      today < 1
+        ? `Reto de ${totalDays} días. Aún no ha empezado.`
+        : today > totalDays
+          ? `Reto de ${totalDays} días. Terminado.`
+          : `Reto de ${totalDays} días. Hoy es el día ${today}.`,
+    );
+  });
+  document.querySelectorAll<HTMLElement>('[data-day]').forEach((el) => {
+    const n = Number(el.dataset.day);
+    el.classList.remove('past', 'today', 'future');
+    el.classList.add(dayState(n, today));
+  });
+</script>

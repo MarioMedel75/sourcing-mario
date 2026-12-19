@@ -1,0 +1,306 @@
+---
+import Photo from './Photo.astro';
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+import { challengeDay, dayState, totalDays, dateOfDay, shortDate, flightTime } from '../scripts/challenge';
+
+const today = challengeDay();
+const days = Array.from({ length: totalDays }, (_, i) => i + 1);
+
+const diff = Math.max(0, flightTime - Date.now());
+const init = {
+  d: Math.floor(diff / 86_400_000),
+  h: Math.floor(diff / 3_600_000) % 24,
+  m: Math.floor(diff / 60_000) % 60,
+  s: Math.floor(diff / 1000) % 60,
+};
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="reto" id="reto" aria-labelledby="reto-title">
+  <div class="frame">
+    <h2 id="reto-title" class="title">Primer cliente en 80 días. O no.</h2>
+
+    <div class="clock" data-clock role="timer" aria-label="Tiempo que falta para el vuelo a China">
+      <div><span class="v num" data-u="d">{init.d}</span><span class="u">días</span></div>
+      <div><span class="v num" data-u="h">{pad(init.h)}</span><span class="u">horas</span></div>
+      <div><span class="v num" data-u="m">{pad(init.m)}</span><span class="u">minutos</span></div>
+      <div><span class="v num" data-u="s">{pad(init.s)}</span><span class="u">segundos</span></div>
+    </div>
+    <p class="clock-note">Hasta que despegue hacia China, el 3 de marzo de 2027.</p>
+
+    <div class="grid">
+      <div class="story">
+        <p class="first">
+          Tengo 22 años y estoy en el último año de Emprendimiento y Gestión de Empresas en la UCJC, en Madrid. He
+          cofundado dos empresas y gané el premio de la incubadora de mi universidad. Lo mío es vender y cerrar acuerdos.
+        </p>
+        <p>
+          Ahora quiero hacerlo con importaciones, y me he puesto una fecha: conseguir mi primer cliente antes de volar a
+          China. No soy un gurú, soy un importador que graba su proceso. Si sale, lo verás. Si no sale, también.
+        </p>
+      </div>
+
+      <figure class="cal-wrap">
+        <div class="cal" role="img" aria-label={`Calendario del reto: ${totalDays} días, del 13 de diciembre al vuelo del 3 de marzo.`}>
+          {days.map((n) => <span class={`sq ${dayState(n, today)}`} data-day={n} title={`Día ${n} · ${shortDate(dateOfDay(n))}`}><b>{n}</b></span>)}
+        </div>
+        <figcaption class="cal-legend">
+          <span>Día 1 · 13 dic</span>
+          <span class="end">Vuelo · 3 mar</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="trip">
+      <div class="trip-head">
+        <h3 class="h-l">Marzo de 2027. Un mes en China.</h3>
+        <p>Visitando fábricas y proveedores en persona, ciudad por ciudad.</p>
+      </div>
+      <Photo name="shanghai" class="skyline" sizes="(min-width: 100rem) 88rem, 92vw" />
+      <ol class="cities">
+        {site.challenge.cities.map((c) => <li>{c}</li>)}
+      </ol>
+      <div class="trip-ctas">
+        <a class="ts-button ts-button--light" href={site.social.tiktok} target="_blank" rel="noopener">
+          <span><Icon name="tiktok" />Síguelo en TikTok</span>
+        </a>
+        <a class="arrow-link" href={site.social.youtube} target="_blank" rel="noopener">
+          <Icon name="youtube" />Y en YouTube
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .reto {
+    background: var(--night);
+    color: var(--night-ink);
+    padding-block: clamp(4.5rem, 11vw, 10rem);
+  }
+  .title {
+    font-size: clamp(2.8rem, 8.4vw, 9rem);
+    line-height: 1;
+    max-width: 14ch;
+  }
+
+  .clock {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 4rem), 1fr));
+    margin-top: clamp(3rem, 7vw, 6rem);
+    border-top: 1px solid rgba(236, 235, 230, 0.22);
+    border-bottom: 1px solid rgba(236, 235, 230, 0.22);
+  }
+  .clock div {
+    display: grid;
+    padding: clamp(1rem, 2vw, 1.75rem) clamp(0.4rem, 1.5vw, 1.5rem) clamp(0.9rem, 1.6vw, 1.4rem);
+  }
+  .clock div + div {
+    border-left: 1px solid rgba(236, 235, 230, 0.22);
+  }
+  .clock div:first-child {
+    padding-left: 0;
+  }
+  .v {
+    font-family: var(--display);
+    font-weight: 490;
+    font-stretch: 75%;
+    font-size: clamp(3.2rem, 13.5vw, 13rem);
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+  }
+  [data-u='d'] {
+    color: var(--red);
+  }
+  .u {
+    margin-top: 0.75rem;
+    font-size: clamp(0.875rem, 1.2vw, 1rem);
+    color: var(--night-mute);
+  }
+  .clock-note {
+    margin-top: 1rem;
+    color: var(--night-mute);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    margin-top: clamp(4rem, 9vw, 8rem);
+  }
+  @media (min-width: 60rem) {
+    .grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(3rem, 7vw, 8rem);
+      align-items: start;
+    }
+  }
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    color: var(--night-mute);
+    max-width: 36rem;
+  }
+  .story .first {
+    color: var(--night-ink);
+    font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+    line-height: 1.35;
+  }
+
+  .cal-wrap {
+    margin: 0;
+  }
+  .cal {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .sq {
+    position: relative;
+    aspect-ratio: 1;
+    border: 1px solid rgba(236, 235, 230, 0.24);
+  }
+  .sq b {
+    position: absolute;
+    top: 0.3rem;
+    left: 0.4rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: rgba(236, 235, 230, 0.4);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 47.99rem) {
+    .sq b {
+      display: none;
+    }
+  }
+  .sq.past {
+    background: var(--night-ink);
+    border-color: var(--night-ink);
+  }
+  .sq.past b {
+    color: rgba(20, 21, 23, 0.55);
+  }
+  .sq.today {
+    background: var(--red);
+    border-color: var(--red);
+  }
+  .sq.today b {
+    color: #fff;
+  }
+  .cal-legend {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.85rem;
+    font-size: 0.9375rem;
+    color: var(--night-mute);
+  }
+  .cal-legend .end {
+    color: var(--night-ink);
+    font-weight: 600;
+  }
+
+  .trip :global(.skyline img) {
+    aspect-ratio: 4 / 3;
+    filter: grayscale(1) contrast(1.3) brightness(0.95);
+  }
+  @media (min-width: 48rem) {
+    .trip :global(.skyline img) {
+      aspect-ratio: 21 / 9;
+    }
+  }
+  .trip {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+    margin-top: clamp(5rem, 11vw, 10rem);
+  }
+  .trip-head {
+    display: grid;
+    gap: 1rem;
+  }
+  .trip-head h3 {
+    max-width: 20ch;
+  }
+  .trip-head p {
+    color: var(--night-mute);
+    max-width: 34ch;
+  }
+  @media (min-width: 56rem) {
+    .trip-head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: end;
+    }
+    .trip-head p {
+      justify-self: end;
+      text-align: right;
+    }
+  }
+  .cities {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(236, 235, 230, 0.3);
+  }
+  .cities li {
+    padding: 1.1rem 1rem 1.2rem 0;
+    border-bottom: 1px solid rgba(236, 235, 230, 0.3);
+    font-family: var(--display);
+    font-weight: 490;
+    font-stretch: 75%;
+    font-size: clamp(1.5rem, 4.4vw, 4.75rem);
+    line-height: 1;
+    overflow-wrap: anywhere;
+  }
+  .cities li:nth-child(even) {
+    padding-left: 1rem;
+    border-left: 1px solid rgba(236, 235, 230, 0.3);
+  }
+  @media (min-width: 56rem) {
+    .cities {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .cities li + li {
+      padding-left: 1.25rem;
+      border-left: 1px solid rgba(236, 235, 230, 0.3);
+    }
+  }
+  .trip-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+  }
+  @media (max-width: 30rem) {
+    .trip-ctas .ts-button {
+      flex: 1 1 100%;
+    }
+  }
+</style>
+
+<script>
+  import { flightTime } from '../scripts/challenge';
+
+  const clock = document.querySelector<HTMLElement>('[data-clock]');
+  if (clock) {
+    const el = (u: string) => clock.querySelector<HTMLElement>(`[data-u="${u}"]`)!;
+    const parts = { d: el('d'), h: el('h'), m: el('m'), s: el('s') };
+    const pad = (n: number) => String(n).padStart(2, '0');
+    let timer = 0;
+
+    const tick = () => {
+      const diff = Math.max(0, flightTime - Date.now());
+      parts.d.textContent = String(Math.floor(diff / 86_400_000));
+      parts.h.textContent = pad(Math.floor(diff / 3_600_000) % 24);
+      parts.m.textContent = pad(Math.floor(diff / 60_000) % 60);
+      parts.s.textContent = pad(Math.floor(diff / 1000) % 60);
+      if (diff === 0) window.clearInterval(timer);
+    };
+
+    tick();
+    timer = window.setInterval(tick, 1000);
+  }
+</script>
