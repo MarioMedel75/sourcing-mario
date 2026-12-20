@@ -1,6 +1,3 @@
-node_modules/
-dist/
-.astro/
-.vercel/
-.taste-skill/
 .DS_Store
+map-src/.cache/
+__pycache__/

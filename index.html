@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sourcing Mario</title>
+<meta name="claude:search" content="Web de un agente de importación desde China, oscura y animada, con un mapa real de China, de noche, hecho con datos de OpenStreetMap: eliges un tipo de producto y la cámara vuela hasta la zona de fábricas donde se hace, con sus calles reales y edificios en 3D, con un enlace para pedir proveedores. Incluye servicios, pasos del proceso, una cuenta atrás hasta el viaje, preguntas frecuentes y un formulario que prepara el mensaje de WhatsApp. Estilo de landing page de servicios profesionales, negro con rojo.">
+<meta name="description" content="Soy Mario Medel. Busco y verifico fábricas en China, te digo lo que te va a costar de verdad y llevo tu pedido hasta España. Y grabo todo el proceso.">
+<meta name="theme-color" content="#0d0b0a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sourcing Mario">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Sourcing Mario · Importar de China sin jugártela con el proveedor">
+<meta property="og:description" content="Busco y verifico fábricas en China, te digo lo que te va a costar de verdad y llevo tu pedido hasta España.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e3311d'/%3E%3Cpath d='M9 22V10l7 7 7-7v12' fill='none' stroke='%23f3ede3' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Sourcing Mario","description":"Búsqueda y verificación de proveedores en China, cálculo del coste real e importación hasta España.","areaServed":"ES","email":"mariomedel.sourcing@gmail.com","founder":{"@type":"Person","name":"Mario Medel"},"sameAs":["https://www.youtube.com/@Sourcingmario","https://www.tiktok.com/@sourcingmario"]}</script>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="brand" href="#inicio" aria-label="Sourcing Mario, inicio">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M9 22V10l7 7 7-7v12"/></svg>
+    <span>Sourcing Mario</span>
+  </a>
+  <nav aria-label="Principal">
+    <a class="x" href="#servicios">Servicios</a>
+    <a class="x" href="#proceso">Proceso</a>
+    <a class="x" href="#reto">Rumbo a China</a>
+    <a class="x" href="blog/index.html">Blog</a>
+    <a class="btn sm" href="#contacto">Hablemos</a>
+  </nav>
+</header>
+
+<main>
+<!-- HERO: texto + globo 3D con la ruta -->
+<section class="hero" id="inicio">
+  <div class="hero-text">
+    <p class="kicker"><span class="dot"></span>Agente de importación · España ⇄ China</p>
+    <h1>Importa de China sin jugártela con el proveedor.</h1>
+    <p class="lede">Soy Mario Medel. Busco y verifico fábricas, te digo lo que te va a costar de verdad y llevo tu pedido hasta España. Y grabo todo el proceso.</p>
+    <div class="actions">
+      <a class="btn" href="#contacto">Hablemos de tu importación</a>
+      <a class="link" href="#proceso">Mira cómo trabajo <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <div class="hero-globe">
+    <div class="map-wrap">
+      <div id="map" class="globe" role="region" aria-label="Mapa real de China con las zonas de fábricas. Elige un producto y el mapa vuela hasta la zona."></div>
+      <p class="loading" id="mapMsg">Cargando el mapa…</p>
+      <div class="map-hud" aria-hidden="true"><span class="live">Mapa real · OpenStreetMap</span><span id="mapHud">35.000° N · 104.000° E</span></div>
+      <p class="map-status" id="mapStatus" role="status" hidden></p>
+      <button type="button" class="map-back" id="mapBack" hidden>← Ver toda China</button>
+      <div class="city-card" id="cityCard" aria-live="polite">
+        <b id="cityName">Electrónica y gadgets · Shenzhen</b>
+        <span id="cityNote">Shenzhen es el gran centro de la electrónica. En Huaqiangbei están los mercados de componentes, móviles y gadgets.</span>
+        <a class="link" id="hubCta" href="https://wa.me/34611464499" target="_blank" rel="noopener">Quiero importar electrónica →</a>
+      </div>
+    </div>
+    <div class="picker">
+      <p class="pick-label">¿Qué quieres importar? Te enseño dónde están las fábricas.</p>
+      <div class="cities" id="cities" role="group" aria-label="Tipo de producto"></div>
+      <p class="pick-note">Zonas con más concentración de fábricas. Hay proveedores de casi todo en muchas otras.</p>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Madrid</span><span>Shanghái</span><span>Yiwu</span><span>Shenzhen</span><span>Guangzhou</span><span>Proveedores verificados</span><span>Coste real por unidad</span><span>Control de calidad</span>
+  <span>Madrid</span><span>Shanghái</span><span>Yiwu</span><span>Shenzhen</span><span>Guangzhou</span><span>Proveedores verificados</span><span>Coste real por unidad</span><span>Control de calidad</span>
+</div></div>
+
+<!-- SERVICIOS -->
+<section class="band services" id="servicios" aria-labelledby="serv-title">
+  <div class="wrap">
+    <h2 id="serv-title" class="reveal">Lo que hago por ti</h2>
+    <div class="cards">
+      <article class="card tilt reveal">
+        <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="13"/><path d="M30.5 30.5 42 42M15 21l4 4 8-8"/></svg>
+        <h3>Encontrar y verificar proveedores</h3>
+        <p>Busco fábricas que hagan tu producto y compruebo que son quienes dicen ser: licencia, instalaciones y si fabrican ellos o solo revenden. Antes de comprometerte, pedimos muestras.</p>
+        <p class="get"><b>Te llevas</b> una lista corta de proveedores comprobados y las muestras para que las toques tú.</p>
+      </article>
+      <article class="card tilt reveal">
+        <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="3"/><path d="M15 14h18M15 22h18M15 30h10M29 34h4"/></svg>
+        <h3>Saber cuánto te cuesta de verdad</h3>
+        <p>El precio de fábrica es solo una parte. Calculo el coste por unidad puesto en España: transporte, arancel, IVA de importación y gastos de aduana.</p>
+        <p class="get"><b>Te llevas</b> una hoja de coste por unidad para decidir con números, no con el precio del anuncio.</p>
+      </article>
+      <article class="card tilt reveal">
+        <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30h40l-5 10H9zM10 30V18h14v12M24 22h10v8M14 18v-6h6v6"/></svg>
+        <h3>Llevar la importación de principio a fin</h3>
+        <p>Negocio precio y condiciones, organizo un control de calidad antes del envío y coordino el transporte y la aduana con un transitario.</p>
+        <p class="get"><b>Te llevas</b> tu pedido en España y una sola persona a la que preguntar en cada paso.</p>
+      </article>
+    </div>
+
+    <div class="need reveal">
+      <h3>Lo que necesito de ti para empezar</h3>
+      <dl>
+        <div><dt>Qué producto</dt><dd>Un enlace o una foto sirven.</dd></div>
+        <div><dt>Cantidad aproximada</dt><dd>No hace falta que sea exacta.</dd></div>
+        <div><dt>Presupuesto</dt><dd>El que tienes pensado para el pedido.</dd></div>
+        <div><dt>Plazo</dt><dd>Para cuándo lo necesitas en España.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO: el barco avanza con el scroll -->
+<section class="band process" id="proceso" aria-labelledby="proc-title">
+  <div class="wrap">
+    <h2 id="proc-title" class="reveal">De la idea a tu almacén</h2>
+    <p class="sub reveal">Cuatro paradas. Sabes en cuál estamos en cada momento.</p>
+    <div class="route" id="route">
+      <div class="rail" aria-hidden="true"><div class="fill" id="railFill"></div>
+        <svg class="ship" id="ship" viewBox="0 0 64 32"><path class="hull" d="M2 18h60l-8 12H10z"/><rect x="14" y="8" width="9" height="10"/><rect x="24" y="8" width="9" height="10" class="c2"/><rect x="34" y="8" width="9" height="10"/><rect x="44" y="2" width="8" height="16" class="c3"/></svg>
+      </div>
+      <ol class="steps">
+        <li><span class="stop"></span><p class="n">Paso 1</p><h3>Me cuentas qué quieres importar</h3><p>Por WhatsApp, email o el formulario: producto, cantidad aproximada, presupuesto y plazo.</p></li>
+        <li><span class="stop"></span><p class="n">Paso 2</p><h3>Busco proveedores y te paso números</h3><p>Contacto fábricas, descarto las que no encajan y te enseño las opciones con el coste real por unidad en España.</p></li>
+        <li><span class="stop"></span><p class="n">Paso 3</p><h3>Pedido y control de calidad</h3><p>Con las muestras aprobadas, negociamos y cierras el pedido. Antes de que salga de China, se revisa la mercancía.</p></li>
+        <li><span class="stop"></span><p class="n">Paso 4</p><h3>Transporte, aduana y entrega</h3><p>El transitario mueve la carga y hace el despacho de aduana. Yo sigo el envío hasta que llega a tu almacén.</p></li>
+      </ol>
+    </div>
+    <figure class="photo wide reveal"><img src="img/puerto.webp" alt="Grúas y buques portacontenedores en la terminal de Bremerhaven" loading="lazy" width="1200" height="734"><figcaption>Entre la fábrica y tu almacén hay un puerto, un barco y una aduana. Esa parte también la coordino.</figcaption></figure>
+  </div>
+</section>
+
+<!-- RETO: cuenta atrás -->
+<section class="band reto" id="reto" aria-labelledby="reto-title">
+  <div class="wrap">
+    <h2 id="reto-title" class="reveal">80 días para irme a China.</h2>
+    <div class="clock" role="timer" aria-label="Tiempo que falta para el vuelo a China">
+      <div><span id="kD">—</span><small>días</small></div>
+      <div><span id="kH">—</span><small>horas</small></div>
+      <div><span id="kM">—</span><small>minutos</small></div>
+      <div><span id="kS">—</span><small>segundos</small></div>
+    </div>
+    <div class="reto-grid">
+      <div class="story reveal">
+        <p class="first">Cada casilla es un día menos para volar. Lo que hago en cada uno, lo cuento en vídeo.</p>
+        <p>No soy un gurú, soy un importador que graba su proceso: lo que salga bien y lo que no, lo verás.</p>
+        <p class="cal-legend"><span><i class="past"></i>Hecho</span><span><i class="today"></i>Hoy</span><span><i></i>Por delante</span></p>
+      </div>
+      <div class="cal" id="cal" role="img" aria-label="Calendario de 80 días, del 13 de diciembre de 2026 al vuelo del 3 de marzo de 2027"></div>
+    </div>
+
+    <div class="trip">
+      <h3 class="reveal">Marzo de 2027. Un mes en China, visitando fábricas y proveedores en persona.</h3>
+      <div class="gallery">
+        <figure class="photo reveal"><img src="img/shanghai.webp" alt="Skyline de Pudong, en Shanghái, visto desde el Bund" loading="lazy" width="1200" height="534"><figcaption>Shanghái</figcaption></figure>
+        <figure class="photo reveal"><img src="img/yiwu.webp" alt="Puesto del mercado mayorista de Yiwu con estanterías llenas de tazas y platos" loading="lazy" width="800" height="600"><figcaption>Yiwu. Hay miles de puestos como este: mi trabajo es saber cuál fabrica y cuál revende.</figcaption></figure>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://www.tiktok.com/@sourcingmario" target="_blank" rel="noopener">Síguelo en TikTok</a>
+        <a class="link" href="https://www.youtube.com/@Sourcingmario" target="_blank" rel="noopener">Y en YouTube <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG:START -->
+<section class="band blog-home" id="blog" aria-labelledby="blog-title">
+  <div class="wrap">
+    <div class="blog-home-head">
+      <h2 id="blog-title" class="reveal">Guías para importar sin sorpresas</h2>
+      <a class="link" href="blog/index.html">Ver todos los artículos <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="post-grid"><a class="post-card" href="blog/costes-importar-china-espana.html"><svg class="post-ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6h36v52l-6-4-6 4-6-4-6 4-6-4-6 4z"/><path d="M22 18h20M22 28h20M22 38h12M38 38h4"/></svg><span class="post-meta">Costes e impuestos · 2 min</span><h3>Qué pagas de verdad al importar de China a España</h3><p>El precio de fábrica es solo el principio. Transporte, arancel, IVA, aduana… todo lo que se suma hasta que el producto llega a tu almacén.</p><span class="link">Leer artículo <span aria-hidden="true">→</span></span></a><a class="post-card" href="blog/fabrica-o-intermediario.html"><svg class="post-ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 54V30l14 8v-8l14 8v-8l14 8V14h8v40z"/><path d="M14 46h6M26 46h6M38 46h6"/></svg><span class="post-meta">Proveedores · 2 min</span><h3>¿Fábrica o intermediario? Cómo saber con quién estás hablando en China</h3><p>En Alibaba casi todos dicen ser fábrica. Estas son las comprobaciones que hago antes de fiarme de un proveedor.</p><span class="link">Leer artículo <span aria-hidden="true">→</span></span></a><a class="post-card" href="blog/incoterms-exw-fob-cif-ddp.html"><svg class="post-ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 40h56l-8 14H12z"/><path d="M14 40V26h12v14M28 40V22h12v18M42 40V30h8v10"/><path d="M4 60c6 0 6-3 12-3s6 3 12 3 6-3 12-3 6 3 12 3"/></svg><span class="post-meta">Logística · 2 min</span><h3>Incoterms sin líos: EXW, FOB, CIF y DDP</h3><p>Cuatro siglas que deciden quién paga qué y quién responde si algo se rompe por el camino. Cuál te conviene cuando empiezas.</p><span class="link">Leer artículo <span aria-hidden="true">→</span></span></a></div>
+  </div>
+</section>
+<!-- BLOG:END -->
+
+<!-- FAQ -->
+<section class="band faq" id="preguntas" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="reveal">
+      <h2 id="faq-title">Lo que todo el mundo pregunta antes de importar</h2>
+      <p>¿Tienes otra pregunta? <a class="link" href="https://wa.me/34611464499?text=Hola%20Mario%2C%20vengo%20de%20tu%20web.%20Tengo%20una%20pregunta%3A%20" target="_blank" rel="noopener">Pregúntamela por WhatsApp <span aria-hidden="true">→</span></a></p>
+    </div>
+    <div class="qa">
+      <details><summary>¿Cuál es el pedido mínimo?</summary><div><p>Lo pone cada fábrica y se llama MOQ (cantidad mínima de pedido). Depende mucho del producto: en unos son cientos de unidades y en otros, miles.</p><p>A veces se puede negociar, sobre todo en un primer pedido o si aceptas un modelo estándar en lugar de uno personalizado. Te lo confirmo con cada proveedor antes de que decidas nada.</p></div></details>
+      <details><summary>¿Qué impuestos se pagan al importar?</summary><div><p>Al entrar en España pagas el arancel, que depende del tipo de producto y de su código aduanero, y el IVA de importación (el tipo general es el 21 %), que se calcula sobre el valor de la mercancía más el transporte y el arancel. A eso se suman los gastos del despacho de aduana.</p><p>Todo esto entra en el coste por unidad que te calculo, para que no haya sorpresas al final.</p></div></details>
+      <details><summary>¿Qué pasa si el proveedor falla?</summary><div><p>Para reducir ese riesgo se verifica al proveedor antes, se piden muestras y se deja por escrito qué se fabrica, con qué calidad y en qué plazo. Lo habitual es pagar una parte al empezar y el resto después del control de calidad, antes de que la mercancía salga.</p><p>El riesgo nunca es cero, y no te voy a decir lo contrario. Si algo falla, te ayudo a reclamar al proveedor.</p></div></details>
+      <details><summary>¿Cuánto cobras?</summary><div><p>Depende de lo que necesites: no es lo mismo buscarte proveedores que llevar el pedido entero hasta tu almacén. Te lo digo en la primera llamada, antes de que te comprometas a nada.</p></div></details>
+      <details><summary>¿Por qué trabajar con alguien que está empezando?</summary><div><p>Porque vas a tener toda mi atención. Porque en marzo voy a estar en las fábricas en persona. Y porque no te escondo nada: el proceso está grabado y lo puedes ver.</p><p>Si algo no lo sé, te lo digo y lo averiguo. Prefiero eso a venderte una experiencia que no tengo.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="band contact" id="contacto" aria-labelledby="contact-title">
+  <div class="wrap contact-grid">
+    <div class="me reveal">
+      <figure><img src="img/mario.webp" alt="Mario Medel, retrato en blanco y negro" loading="lazy" width="520" height="693"><figcaption>Mario Medel. Te contesto yo, no un equipo.</figcaption></figure>
+    </div>
+    <div class="form-side">
+      <h2 id="contact-title" class="reveal">Cuéntame qué quieres importar</h2>
+      <p class="reveal">Con el producto, una cantidad aproximada, tu presupuesto y para cuándo lo necesitas, ya puedo empezar a mirar. Rellena la ficha y te preparo el mensaje de WhatsApp.</p>
+      <form class="ficha" id="ficha" onsubmit="return false">
+        <div class="row2">
+          <label><span>Nombre</span><input id="fName" name="nombre" type="text" autocomplete="name"></label>
+          <label><span>Empresa (opcional)</span><input id="fCompany" name="empresa" type="text" autocomplete="organization"></label>
+        </div>
+        <div class="row2">
+          <label><span>Producto</span><input id="fProduct" name="producto" type="text" placeholder="Ej.: botellas de acero inoxidable"></label>
+          <label><span>Cantidad aproximada</span><input id="fQty" name="cantidad" type="text" placeholder="Ej.: 500 unidades"></label>
+        </div>
+        <label><span>Presupuesto, plazo y lo que quieras añadir</span><textarea id="fMsg" name="mensaje" rows="4" placeholder="Presupuesto, para cuándo lo necesitas, un enlace…"></textarea></label>
+        <a class="btn wa" id="waSend" href="https://wa.me/34611464499" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c0 .2.1.4 0 .5l-.3.5-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>
+          Enviar por WhatsApp
+        </a>
+        <p class="note">Se abre WhatsApp con tu mensaje ya escrito. También puedes escribirme a <a href="mailto:mariomedel.sourcing@gmail.com">mariomedel.sourcing@gmail.com</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="#inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M9 22V10l7 7 7-7v12"/></svg><span>Sourcing Mario</span></a>
+      <p>Un importador que graba su proceso.</p>
+      <ul>
+        <li><a href="https://www.tiktok.com/@sourcingmario" target="_blank" rel="noopener">TikTok</a></li>
+        <li><a href="https://www.youtube.com/@Sourcingmario" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://wa.me/34611464499" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Mario Medel · <a href="legal/aviso-legal.html">Aviso legal</a> · <a href="legal/privacidad.html">Privacidad</a></p>
+      <p class="credits">Fotos: <a href="https://commons.wikimedia.org/wiki/File:Pudong_Skyline_from_The_Bund_20260417.jpg" target="_blank" rel="noopener">DvTor8303</a>, CC0 · <a href="https://commons.wikimedia.org/wiki/File:Container-Terminal_Bremerhaven_01.jpg" target="_blank" rel="noopener">H. Zell</a>, CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Tourist_goods_in_Yiwu_International_Trade_Mart.jpg" target="_blank" rel="noopener">iamdanw</a>, CC BY 2.0. Mapa: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, OpenMapTiles y OpenFreeMap; contorno de Natural Earth.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="https://wa.me/34611464499?text=Hola%20Mario%2C%20vengo%20de%20tu%20web.%20Quiero%20importar%20" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c0 .2.1.4 0 .5l-.3.5-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>
+</a>
+
+<script src="js/site.js"></script>
+<script src="js/china-shape.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous" defer></script>
+<script src="js/realmap.js" defer></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
